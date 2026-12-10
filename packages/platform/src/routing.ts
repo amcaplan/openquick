@@ -100,7 +100,12 @@ export function isSpaNavigation(sitePath: string, accept?: string | null): boole
  */
 export function injectBaseHref(html: string, base: string): string {
   if (/<base\b/i.test(html)) return html;
-  const href = `${base.replace(/\/+$/, '')}/`.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  const href = `${base.replace(/\/+$/, '')}/`
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
   const tag = `<base href="${href}">`;
   const headMatch = /<head(\s[^>]*)?>/i.exec(html);
   if (headMatch) {

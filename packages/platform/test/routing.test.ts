@@ -151,6 +151,13 @@ describe('SPA fallback & base href injection', () => {
     const custom = '<head><base href="/custom/"><link rel="stylesheet" href="a.css"></head>';
     expect(injectBaseHref(custom, '/mysite')).toBe(custom);
   });
+
+  it('escapes HTML special characters in base href', () => {
+    const raw = '<head></head>';
+    expect(injectBaseHref(raw, `/a&b"'><script>alert(1)</script>`)).toBe(
+      '<head><base href="/a&amp;b&quot;&#39;&gt;&lt;script&gt;alert(1)&lt;/script&gt;/"></head>',
+    );
+  });
 });
 
 describe('SDK quick.route helpers', () => {
