@@ -1,6 +1,6 @@
 {
   "name": "openquick",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Self-hosted Shopify-Quick-style instant sites on your own Cloudflare account: folder in, URL out, with a zero-config database, realtime, files and AI API.",
   "license": "MIT",
   "repository": {
@@ -18,7 +18,7 @@
     "templates"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

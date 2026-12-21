@@ -8,6 +8,8 @@ OpenQuick is an open-source, self-hosted take on [Quick](https://shopify.enginee
 
 ## Get started (2 minutes)
 
+**Requires Node 22+** (`>=22.0.0`). Wrangler, which `oquick setup` and `oquick deploy` run, does not start on older Node.
+
 ```sh
 pnpm add -g openquick      # or: npm i -g openquick
 oquick setup               # one-time: deploys the platform to YOUR Cloudflare account
@@ -16,7 +18,7 @@ cd lunch-poll
 oquick deploy              # → https://openquick.<you>.workers.dev/lunch-poll/
 ```
 
-That's the whole thing. The only requirement is a Cloudflare account – `oquick setup` uses
+That's the whole thing. You need Node 22+ and a Cloudflare account – `oquick setup` uses
 wrangler (bundled) and opens the browser login if needed. The defaults give you:
 
 - the **hub** at your platform URL – drag & drop deploys from the browser, site directory

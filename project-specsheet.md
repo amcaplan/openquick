@@ -107,6 +107,8 @@ node_modules) → templates copied in. wrangler is a pinned regular dependency, 
 `createRequire(__filename).resolve('wrangler/bin/wrangler.js')`. Setup writes
 `~/.config/openquick/platform/{worker.js, wrangler.json}` – wrangler.json is GENERATED from
 `wranglerConfig()` in `packages/cli/src/config.ts`; never hand-edit it.
+Node floor is **>=22.0.0** (`engines` in both package.json files, esbuild `target: 'node22'`):
+the bundled wrangler refuses to start on Node 20. Raise it in step with wrangler's own floor.
 
 ## Rules / gotchas (hard-won – do not relearn these)
 

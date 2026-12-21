@@ -22,7 +22,7 @@ await build({
   outfile: join(pkgDir, 'dist', 'oquick.cjs'),
   bundle: true,
   platform: 'node',
-  target: 'node18',
+  target: 'node22',
   format: 'cjs',
   banner: { js: '#!/usr/bin/env node' },
   define: { VERSION: JSON.stringify(version) },
